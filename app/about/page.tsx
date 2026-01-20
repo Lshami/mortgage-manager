@@ -1,89 +1,60 @@
 "use client";
 
-import {
-  Badge,
-  Card,
-  Container,
-  Divider,
-  Group,
-  Stack,
-  Text,
-  Title,
-} from "@mantine/core";
+import { Badge, Card, Divider, Group, List, Stack, Text, Title } from "@mantine/core";
+import PageHeader from "../components/ui/PageHeader";
+import SectionCard from "../components/ui/SectionCard";
+import SoftDisclaimer from "../components/ui/SoftDisclaimer";
 
 export default function AboutPage() {
   return (
-    <Container size="md">
-      <Stack gap="xl">
-        <Group gap="sm">
-          <Title order={1}>אודות האפליקציה</Title>
-          <Badge variant="light">MVP</Badge>
+    <Stack gap="lg">
+      <PageHeader
+        title="אודות"
+        subtitle="Mortgage Manager הוא כלי ניהול ומעקב למשכנתה — לשמירת מידע, התרעות ואינדיקציות."
+        rightBadge={<Badge variant="light">מידע</Badge>}
+      />
+
+      <SectionCard title="מה האפליקציה עושה" subtitle="ניהול לאורך זמן, בצורה פשוטה וברורה.">
+        <List spacing="xs">
+          <List.Item>
+            שומרת תמהיל מסלולים (מקומי בדפדפן בלבד).
+          </List.Item>
+          <List.Item>
+            מציגה התרעות סביב תחנות ותדירות בדיקה.
+          </List.Item>
+          <List.Item>
+            מציגה אינדיקציות וחישובים תיאוריים בסיכום (למשל: החזר חודשי משוער, ריכוז תחנות).
+          </List.Item>
+        </List>
+      </SectionCard>
+
+      <SectionCard title="מה האפליקציה לא עושה" subtitle="שקיפות חשוב לנו יותר מהבטחות.">
+        <List spacing="xs">
+          <List.Item>לא מספקת ייעוץ משכנתאות/פיננסי/משפטי.</List.Item>
+          <List.Item>לא מבטיחה חיסכון ולא ממליצה מה “כדאי” לעשות.</List.Item>
+          <List.Item>לא שולחת נתונים לשרת (ברירת מחדל: שמירה מקומית).</List.Item>
+        </List>
+      </SectionCard>
+
+      <Card withBorder radius="xl" p="lg">
+        <Group justify="space-between" align="flex-start">
+          <div>
+            <Title order={4}>פרטיות</Title>
+            <Text c="dimmed" size="sm">
+              הנתונים נשמרים בדפדפן המקומי. אם תמחוק נתוני דפדפן/LocalStorage — המידע יימחק.
+            </Text>
+          </div>
+          <Badge variant="light">Local</Badge>
         </Group>
 
-        <Card withBorder radius="lg" p="lg">
-          <Title order={3}>מה מטרת האפליקציה?</Title>
-          <Text mt="sm">
-            האפליקציה נועדה לעזור ללווים לנהל את <b>המידע</b> של המשכנתה שלהם לאורך
-            זמן, בצורה מסודרת וברורה.
-          </Text>
-          <Text c="dimmed" mt="sm">
-            לאחר לקיחת משכנתה, רבים מהלווים אינם מקבלים ליווי שוטף. האפליקציה
-            מאפשרת להזין את תמהיל המשכנתה, לקבל תזכורות סביב תחנות שינוי, ולבצע
-            בדיקות תקופתיות — ללא חישובים וללא ייעוץ.
-          </Text>
-        </Card>
+        <Divider my="sm" />
 
-        <Card withBorder radius="lg" p="lg">
-          <Title order={3}>אחריות מוגבלת והיעדר ייעוץ</Title>
-          <Divider my="sm" />
+        <Text c="dimmed" size="sm">
+          אפשר לייצא/לייבא נתונים דרך מסך ההגדרות (אם הוספת/תוסיף שם את האפשרות).
+        </Text>
+      </Card>
 
-          <Text>• האפליקציה <b>אינה מספקת ייעוץ משכנתאות</b>, ייעוץ פיננסי או המלצה לפעולה.</Text>
-          <Text mt="xs">• כל המידע וההתרעות נועדו לצורכי <b>תזכורת וניהול מידע בלבד</b>.</Text>
-          <Text mt="xs">
-            • האחריות לקבלת החלטות, ביצוע מיחזור, שינוי תנאים או פנייה לגורם מקצועי — חלה <b>אך ורק על המשתמש</b>.
-          </Text>
-          <Text mt="xs" c="dimmed">
-            שימוש באפליקציה מהווה הסכמה לכך שהמפתח ו/או בעלי האפליקציה אינם אחראים לכל נזק, הפסד או תוצאה
-            הנובעים מהסתמכות על המידע המוצג בה.
-          </Text>
-        </Card>
-
-        <Card withBorder radius="lg" p="lg">
-          <Title order={3}>שמירת נתונים ופרטיות</Title>
-          <Divider my="sm" />
-          <Text>• הנתונים נשמרים <b>מקומית בדפדפן</b> של המשתמש בלבד (Local Storage).</Text>
-          <Text mt="xs">• אין שרת, אין מסד נתונים חיצוני, ואין העברת מידע לגורם שלישי.</Text>
-          <Text mt="xs" c="dimmed">מחיקת נתוני הדפדפן או מעבר למכשיר אחר תגרום לאובדן הנתונים.</Text>
-        </Card>
-
-        <Card withBorder radius="lg" p="lg">
-          <Title order={3}>הצהרת נגישות</Title>
-          <Divider my="sm" />
-
-          <Text>
-            האפליקציה שואפת לעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (נגישות לשירות), תשע״ג–2013,
-            ובהתאם להנחיות WCAG 2.1 ברמה AA ככל הניתן.
-          </Text>
-
-          <Text mt="sm">• שימוש בצבעים בעלי ניגודיות מספקת</Text>
-          <Text>• מבנה כותרות תקני</Text>
-          <Text>• אפשרות ניווט באמצעות מקלדת</Text>
-          <Text>• טקסטים ברורים וקריאים</Text>
-
-          <Text mt="sm" c="dimmed">
-            אם נתקלת בבעיה בנושא נגישות — ניתן לפנות למפתח האפליקציה לצורך שיפור ותיקון.
-          </Text>
-        </Card>
-
-        <Card withBorder radius="lg" p="lg">
-          <Title order={3}>סטטוס המוצר</Title>
-          <Divider my="sm" />
-          <Text>זהו <b>MVP</b> (גרסה ראשונית). בעתיד ייתכן שיוספו:</Text>
-          <Text mt="xs">• חישובים מתקדמים (באישור המשתמש)</Text>
-          <Text>• השוואות תרחישים</Text>
-          <Text>• חיבור ליועצים חיצוניים (באופן אופציונלי)</Text>
-        </Card>
-      </Stack>
-    </Container>
+      <SoftDisclaimer />
+    </Stack>
   );
 }

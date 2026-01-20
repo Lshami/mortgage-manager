@@ -1,48 +1,35 @@
 "use client";
 
-import { Card, Stack, Title, Text, List, Button } from "@mantine/core";
+import { Badge, Card, List, Stack, Text, Title } from "@mantine/core";
+import PageHeader from "../components/ui/PageHeader";
+import SectionCard from "../components/ui/SectionCard";
+import SoftDisclaimer from "../components/ui/SoftDisclaimer";
 
 export default function AccessibilityPage() {
   return (
-    <Stack gap="md">
-      <div>
-        <Title order={1}>הצהרת נגישות</Title>
-        <Text c="dimmed">
-          אנו פועלים להנגשת האתר/האפליקציה בהתאם לדין החל במדינת ישראל.
+    <Stack gap="lg">
+      <PageHeader
+        title="נגישות"
+        subtitle="אנחנו שואפים לממשק פשוט, קריא ונוח לשימוש."
+        rightBadge={<Badge variant="light">נגישות</Badge>}
+      />
+
+      <SectionCard title="עקרונות" subtitle="מה אנחנו מנסים לשמור לאורך כל הדפים.">
+        <List spacing="xs">
+          <List.Item>טקסטים קצרים וברורים, היררכיית כותרות מסודרת.</List.Item>
+          <List.Item>ניגודיות טובה וריווח נוח.</List.Item>
+          <List.Item>רכיבים סטנדרטיים של Mantine (ידידותיים לקוראי מסך).</List.Item>
+        </List>
+      </SectionCard>
+
+      <Card withBorder radius="xl" p="lg">
+        <Title order={4}>דיווח בעיה</Title>
+        <Text c="dimmed" size="sm">
+          אם נתקלת בבעיה בנגישות (טקסט קטן מדי, צבעים, ניווט מקלדת וכו׳) — עדכן אותי ואכוון אותך לשיפור נקודתי.
         </Text>
-      </div>
-
-      <Card withBorder radius="lg" p="lg">
-        <Stack gap="sm">
-          <Title order={3}>הנגשת האתר</Title>
-          <Text>
-            מטרתנו היא לאפשר שימוש נוח ונגיש לכלל המשתמשים, לרבות אנשים עם מוגבלויות.
-            אם נתקלת בקושי בגלישה או בשימוש, נשמח לקבל פניה ולנסות לסייע.
-          </Text>
-
-          <Title order={4}>מה נעשה באתר</Title>
-          <List spacing="xs">
-            <List.Item>שימוש במבנה עמודים ברור וכותרות.</List.Item>
-            <List.Item>טקסטים קריאים והיררכיה ויזואלית.</List.Item>
-            <List.Item>ניווט עקבי בכל המסכים.</List.Item>
-            <List.Item>תמיכה בסיסית בשימוש מקלדת בדפדפן.</List.Item>
-          </List>
-
-          <Title order={4}>פניה בנושא נגישות</Title>
-          <Text>
-            כדי שנוכל לטפל בפניה, מומלץ לציין: מה הפעולה שניסית לבצע, באיזה מסך, באיזה דפדפן/מכשיר,
-            ותיאור התקלה.
-          </Text>
-
-          <Text c="dimmed" size="sm">
-            יש לעדכן כאן פרטי קשר אמיתיים של האחראי/ת נגישות (שם/אימייל/טלפון) לפני פרסום.
-          </Text>
-
-          <Button variant="default" component="a" href="/">
-            חזרה לבית
-          </Button>
-        </Stack>
       </Card>
+
+      <SoftDisclaimer />
     </Stack>
   );
 }

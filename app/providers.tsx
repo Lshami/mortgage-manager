@@ -70,12 +70,10 @@ function computeAlertIds(m: MortgageDraft): string[] {
   const today = normalizeDate(new Date());
   const ids: string[] = [];
 
-  // תזכורת תקופתית (או בעיית תאריך התחלה)
   const sd = parseDateSafe(m.startDate);
   if (!sd) ids.push("data_startDate_invalid");
   else ids.push(`reminder_periodic_${m.updateFrequency}_${m.startDate}`);
 
-  // תחנות שינוי למסלולים משתנים עם nextResetDate
   const WINDOW_SOON = 30;
   const variableParts = m.parts.filter((p) => p.rateType === "variable");
 
@@ -90,10 +88,7 @@ function computeAlertIds(m: MortgageDraft): string[] {
     else if (daysTo <= WINDOW_SOON) ids.push(`reset_soon_${p.id}_${p.nextResetDate}`);
   }
 
-  // איכות נתונים: משתנים בלי תאריך תחנה
-  const missingReset = variableParts.some(
-    (p) => !p.nextResetDate || !parseDateSafe(p.nextResetDate)
-  );
+  const missingReset = variableParts.some((p) => !p.nextResetDate || !parseDateSafe(p.nextResetDate));
   if (missingReset) ids.push("data_missing_reset_for_variable");
 
   return ids;
@@ -115,7 +110,7 @@ function NavPill({
   active: boolean;
   rightBadge?: React.ReactNode;
 }) {
-  const bg = active ? "var(--mantine-color-indigo-1)" : "var(--mantine-color-gray-0)";
+  const bg = active ? "var(--mantine-color-indigo-1)" : "rgba(255,255,255,0.65)";
   const border = active ? "var(--mantine-color-indigo-3)" : "var(--mantine-color-gray-2)";
 
   return (
@@ -131,6 +126,7 @@ function NavPill({
         borderRadius: rem(999),
         background: bg,
         border: `1px solid ${border}`,
+        backdropFilter: "blur(6px)",
         transition: "transform 120ms ease, background 120ms ease, border 120ms ease",
       }}
     >
@@ -182,6 +178,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       { href: "/mortgage/new", label: "יצירת משכנתה" },
       { href: "/mortgage/summary", label: "סיכום" },
       { href: "/alerts", label: "התרעות", rightBadge: alertsBadge },
+      { href: "/market", label: "שוק" },
       { href: "/settings", label: "הגדרות" },
     ],
     [alertsBadge]
@@ -199,19 +196,19 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     >
       <Notifications position="top-right" />
 
-      <AppShell header={{ height: 72 }} padding="md">
+      <AppShell header={{ height: 76 }} padding="md">
         <AppShell.Header>
           <Box
             h="100%"
             style={{
               borderBottom: "1px solid var(--mantine-color-gray-2)",
               background:
-                "linear-gradient(180deg, var(--mantine-color-gray-0), var(--mantine-color-gray-1))",
+                "linear-gradient(135deg, rgba(79,70,229,0.10), rgba(255,255,255,0.85))",
             }}
           >
             <Container size="lg" h="100%">
               <Group h="100%" justify="space-between" align="center">
-                <Group gap="sm">
+                <Group gap="sm" wrap="wrap">
                   {links.map((l) => (
                     <NavPill
                       key={l.href}
@@ -227,7 +224,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
                   <Text fw={900} size="lg">
                     Mortgage Manager
                   </Text>
-                  <Badge variant="light">MVP</Badge>
+                  <Badge variant="light">גרסה מוקדמת</Badge>
                 </Group>
               </Group>
             </Container>
@@ -241,7 +238,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           <Container size="lg">
             <Group justify="space-between" align="center">
               <Text c="dimmed" size="sm">
-                © Mortgage Manager · MVP
+                © Mortgage Manager · כלי ניהול ומעקב (אינו מחליף ייעוץ מקצועי)
               </Text>
 
               <Group gap="md">
